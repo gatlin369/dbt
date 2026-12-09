@@ -1,33 +1,17 @@
-{% set pre_hook_macro_log_ins %}
-{{ capture_log_at_start() }}
-{% endset %}
-
-{% set post_hook_macro_gw_flag %}
-{{ update_deleted_records(
-    source('mrg_cc', 'cc_claimcontactrole'),
-    this,
-    ['claimcontactroleid'],
-    ['id']
-) }}
-{% endset %}
-
-{% set post_hook_macro_log_upd %}
-{{ capture_log_at_end('SUCCESS') }}
-{% endset %}
-
 {{ config(
     materialized='incremental',
     incremental_strategy='merge',
     unique_key=['claimcontactroleid','valid_from_dttm'],
     full_refresh=false,
+    transient=false,
 
     pre_hook=[
-        pre_hook_macro_log_ins
+        "{{ capture_log_at_start() }}"
     ],
 
     post_hook=[
-        post_hook_macro_gw_flag,
-        post_hook_macro_log_upd
+        "{{ update_deleted_records(source('mrg_cc', 'cc_claimcontactrole'), this, ['claimcontactroleid'], ['id']) }}",
+        "{{ capture_log_at_end('SUCCESS') }}"
     ]
 ) }}
 
