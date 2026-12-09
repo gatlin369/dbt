@@ -49,3 +49,24 @@ sources:
       - name: cc_note
       - name: cctl_notesecuritytype
       - name: cctl_notetopictype
+
+      # claim contact role
+      - name: cc_claimcontactrole
+      - name: cc_claimcontact
+      - name: cc_contact
+      - name: cc_address
+      - name: cctl_coveredpartytype
+      - name: cctl_contactrole
+
+      # user
+      - name: cc_user
+      - name: cc_credential
+      - name: cctl_contact
+      - name: cctl_country
+      - name: cctl_state
+      - name: cctl_addresstype
+      - name: cctl_nameprefix
+      - name: cctl_namesuffix
+      - name: cctl_gendertype
+      - name: cctl_maritalstatus
+      - name: cctl_primaryphonetype
