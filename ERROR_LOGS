@@ -1,61 +1,16 @@
-20:36:40 [1m     Running[0m Fusion version: 2.0.17
-20:36:40 [1m     Running[0m Invocation 00d465e7-ea06-495c-8c7e-0e0d8310e74f
-20:36:40 [1m         dbt[0m 2.0.17
-20:36:40 [1m     Running[0m loading project
-20:36:40 [1m     Loading[0m profiles.yml
-20:36:40 [32;1m    Finished[0m loading project
-20:36:40 [1m     Running[0m parsing
-20:36:40 [33;1m        Warn[0m [1m[DuplicateSourceTable (dbt1155)][0m: Duplicate definition for table 'cc_claimcontact' in source 'mrg_cc' found in file 'models/source.yml'. Using definition from 'models/source.yml'.
-20:36:40 [33;1m        Warn[0m [1m[DuplicateSourceTable (dbt1155)][0m: Duplicate definition for table 'cc_contact' in source 'mrg_cc' found in file 'models/source.yml'. Using definition from 'models/source.yml'.
-20:36:40 [33;1m        Warn[0m [1m[DuplicateSourceTable (dbt1155)][0m: Duplicate definition for table 'cc_address' in source 'mrg_cc' found in file 'models/source.yml'. Using definition from 'models/source.yml'.
-20:36:40 [33;1m        Warn[0m [1m[DuplicateSourceTable (dbt1155)][0m: Duplicate definition for table 'cctl_contact' in source 'mrg_cc' found in file 'models/source.yml'. Using definition from 'models/source.yml'.
-20:36:40 [33;1m        Warn[0m [1m[DuplicateSourceTable (dbt1155)][0m: Duplicate definition for table 'cctl_country' in source 'mrg_cc' found in file 'models/source.yml'. Using definition from 'models/source.yml'.
-20:36:40 [33;1m        Warn[0m [1m[DuplicateSourceTable (dbt1155)][0m: Duplicate definition for table 'cctl_state' in source 'mrg_cc' found in file 'models/source.yml'. Using definition from 'models/source.yml'.
-20:36:40 [33;1m        Warn[0m [1m[DuplicateSourceTable (dbt1155)][0m: Duplicate definition for table 'cctl_addresstype' in source 'mrg_cc' found in file 'models/source.yml'. Using definition from 'models/source.yml'.
-20:36:40 [33;1m        Warn[0m [1m[DuplicateSourceTable (dbt1155)][0m: Duplicate definition for table 'cctl_nameprefix' in source 'mrg_cc' found in file 'models/source.yml'. Using definition from 'models/source.yml'.
-20:36:40 [33;1m        Warn[0m [1m[DuplicateSourceTable (dbt1155)][0m: Duplicate definition for table 'cctl_namesuffix' in source 'mrg_cc' found in file 'models/source.yml'. Using definition from 'models/source.yml'.
-20:36:40 [33;1m        Warn[0m [1m[DuplicateSourceTable (dbt1155)][0m: Duplicate definition for table 'cctl_gendertype' in source 'mrg_cc' found in file 'models/source.yml'. Using definition from 'models/source.yml'.
-20:36:40 [33;1m        Warn[0m [1m[DuplicateSourceTable (dbt1155)][0m: Duplicate definition for table 'cctl_maritalstatus' in source 'mrg_cc' found in file 'models/source.yml'. Using definition from 'models/source.yml'.
-20:36:40 [33;1m        Warn[0m [1m[DuplicateSourceTable (dbt1155)][0m: Duplicate definition for table 'cctl_primaryphonetype' in source 'mrg_cc' found in file 'models/source.yml'. Using definition from 'models/source.yml'.
-20:36:41 [32;1m    Finished[0m parsing
-20:36:41 [1m       Debug[0m dbt State service disabled by configuration; executing normally
-20:36:41 [1m     Running[0m scheduling
-20:36:41 [32;1m    Finished[0m scheduling
-20:36:41 [1m       Debug[0m Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "DEV1E2E", schema: "MRG_CC", table: "CC_CLAIMCONTACTROLE" }) and interval: None
-20:36:41 [1m       Debug[0m Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "DEV1E2E", schema: "MRG_CC", table: "CC_CLAIMCONTACT" }) and interval: None
-20:36:41 [1m       Debug[0m Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "DEV1E2E", schema: "MRG_CC", table: "CC_ADDRESS" }) and interval: None
-20:36:41 [1m       Debug[0m Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "DEV1E2E", schema: "MRG_CC", table: "CCTL_CONTACTROLE" }) and interval: None
-20:36:41 [1m       Debug[0m Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "DEV1E2E", schema: "MRG_CC", table: "CC_CONTACT" }) and interval: None
-20:36:41 [1m       Debug[0m Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "DEV1E2E", schema: "MRG_CC", table: "CCTL_COVEREDPARTYTYPE" }) and interval: None
-20:36:41 [1m       Debug[0m Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "DEV1E2E", schema: "MRG_CC", table: "CC_POLICY" }) and interval: None
-20:36:41 [1m       Debug[0m Snowflake driver resolved: snowflake 0.21.0.dev+dbt0.21.26
-20:36:41 [1m       Debug[0m create_debug_span(...).entered() took 53.492µs
-20:36:42 [1m       Debug[0m stmt.execute() (submit+wait_for_completion, returns reader) took 264.059857ms
-20:36:42 [1m       Debug[0m reader.schema() took 581ns
-20:36:42 [1m       Debug[0m batch-consume loop (for res in reader) took 1.251872ms
-20:36:42 [1m       Debug[0m do_execute(conn) (closure: stmt.execute + schema + batch loop) took 267.005021ms
-20:36:42 [1m       Debug[0m concat_batches + normalize_result_column_names took 88.522µs
-20:36:42 [1m       Debug[0m record_current_span_status_from_attrs took 15.16µs
-20:36:42 [1m       Debug[0m drop(query_span_guard) (span exit/export) took 71.142µs
-20:36:42 [1m     Running[0m building task graph
-20:36:42 [32;1m    Finished[0m building task graph
-20:36:42 [1m       Debug[0m create_debug_span(...).entered() took 49.532µs
-20:36:42 [1m       Debug[0m stmt.execute() (submit+wait_for_completion, returns reader) took 151.810397ms
-20:36:42 [1m       Debug[0m reader.schema() took 610ns
-20:36:42 [1m       Debug[0m batch-consume loop (for res in reader) took 922.554µs
-20:36:42 [1m       Debug[0m do_execute(conn) (closure: stmt.execute + schema + batch loop) took 153.704365ms
-20:36:42 [1m       Debug[0m concat_batches + normalize_result_column_names took 22.781µs
-20:36:42 [1m       Debug[0m record_current_span_status_from_attrs took 4.381µs
-20:36:42 [1m       Debug[0m drop(query_span_guard) (span exit/export) took 44.011µs
-20:36:42 [1m     Running[0m rendering
-20:36:42 [32;1m    Finished[0m rendering
-20:36:42 [1m     Running[0m analyzing
-20:36:42 [32;1m    Finished[0m analyzing
-20:36:42 [1m     Running[0m running
-20:36:54 [32;1m    Finished[0m running
-20:36:54 [1m     Running[0m on run end hooks
-20:36:54 [32;1m    Finished[0m on run end hooks
-20:36:54 ============================ Execution Summary ============================
-Invocation 00d465e7-ea06-495c-8c7e-0e0d8310e74f [1mrun[0m [33mwith 12 warnings[0m for target [1mdefault[0m [13.47s]
-Processed 1 model | 1 h
-Summary [1m2 total[0m | [32m2 success[0m
+select
+    case
+        when coalesce(ccr.gw_delete_flag, 'N') = 'Y' then '1. Soft-deleted (filtered out)'
+        when cc.id is null                           then '2. No claim contact (inner join drops it)'
+        when cc.retired <> 0                         then '3. Claim contact retired (inner join drops it)'
+        when con.id is null                          then '4. No contact (inner join drops it)'
+        else                                              '5. Loaded into Silver'
+    end                as bucket,
+    count(*)           as row_count
+from DEV1E2E.MRG_CC.cc_claimcontactrole ccr
+left join DEV1E2E.MRG_CC.cc_claimcontact cc
+    on ccr.claimcontactid = cc.id
+left join DEV1E2E.MRG_CC.cc_contact con
+    on cc.contactid = con.id
+group by 1
+order by 1;
