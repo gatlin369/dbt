@@ -1,0 +1,4 @@
+select
+    count(*)                      as target_total,
+    count_if(current_record_ind)  as target_current
+from DEV_DBT.DBT_SHAK.CLAIMCONTACTROLE_INC;
