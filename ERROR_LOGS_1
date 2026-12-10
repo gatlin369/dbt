@@ -1,4 +1,15 @@
-select
-    count(*)                      as target_total,
-    count_if(current_record_ind)  as target_current
-from DEV_DBT.DBT_SHAK.CLAIMCONTACTROLE_INC;
+-- 1. Raw source table
+select count(*) from DEV1E2E.MRG_CC.cc_claimcontactrole;
+
+-- 2. BA query as written (only the two inner joins matter for the count)
+select count(*)
+from DEV1E2E.MRG_CC.cc_claimcontactrole ccr
+inner join DEV1E2E.MRG_CC.cc_claimcontact cc on ccr.claimcontactid = cc.id and cc.retired = 0
+inner join DEV1E2E.MRG_CC.cc_contact con     on cc.contactid = con.id;
+
+-- 3. What the model loads (BA query + delete filter)
+select count(*)
+from DEV1E2E.MRG_CC.cc_claimcontactrole ccr
+inner join DEV1E2E.MRG_CC.cc_claimcontact cc on ccr.claimcontactid = cc.id and cc.retired = 0
+inner join DEV1E2E.MRG_CC.cc_contact con     on cc.contactid = con.id
+where coalesce(ccr.gw_delete_flag, 'N') <> 'Y';
